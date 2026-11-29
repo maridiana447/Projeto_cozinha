@@ -2,7 +2,7 @@
 @section('title', 'Cadastro de Funcionário Aula')
 @section('fundo', '#BD2323')
 @section('content')
-    @vite('resources/js/cadastro_funcionario.js')
+    @vite('resources/js/cadastro_funcionario_aula.js')
     <h3 class="text-center">Cadastro de funcionário</h3>
     <div class="row mt-3 justify-content-center d-flex">
 

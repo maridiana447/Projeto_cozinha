@@ -16,17 +16,25 @@ class CardapioController extends Controller
 
     public function mostrar(Request $request)
     {
-        return view('cardapio');
+        /*puxando informações de duas tabelas com inner join:
+        $dados = Usuario::select('usuarios.nome', 'usuarios.email', 'usuarios.cpf', 'funcionarios.cargo', funcionarios.nif)
+        ->join('funcionarios', 'usuarios.id', '=', 'funcionarios.usuario_id')
+        ->get();
+        */
+        $aluno = $request->aluno;
+        $dados = Cardapio::select('cardapios.imagem')->get();
+        return view('cardapio')->with('dados', $dados)->with('aluno', $aluno);
     }
 
     public function salvar_cardapio(Request $request){
         $request->validate([
-            'imagem' => 'required|string|max:255',
+            'imagem' => 'required',
             'turno' => 'required|string|max:255',
         ]);
         try {
             $cardapio = new Cardapio();
-            $cardapio->imagem = $request->imagem;
+            $imagem = $request->file('imagem')->store('cardapios', 'public');
+            $cardapio->imagem = $imagem;
             $cardapio->turno = $request->turno;
             $cardapio->save();
     

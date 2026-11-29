@@ -49,20 +49,141 @@ php artisan serve
 
 Endpoints utilizados:
 
+### Alunos
+
+* POST /aluno_cadastro
+* GET /ver_aluno
+* GET /listar_alunos
+* GET /listar_alunos_simples
+* PUT /alterar_usuario
+* DELETE /deletar_usuario
+
+### Alimentos
+
+* POST /salvar_alimento
+* GET /ver_alimento
+* GET /listar_alimentos
+* PUT /alterar_alimento
+* DELETE /deletar_alimento
+
+### Cardápios
+
+* GET /ver_cardapio
+* POST /salvar_cardapio
+* DELETE /deletar_cardapio
+
+### Dicas
+
+* POST /salvar_dica
+* GET /ver_dica
+* GET /listar_dicas
+* PUT /alterar_dica
+* DELETE /deletar_dica
+
+### Funcionários
+
+* POST /salvar_funcionario
+* GET /ver_funcionario
+* GET /listar_funcionarios
+* GET /listar_funcionarios_simples
+* PUT /alterar_funcionario
+* DELETE /deletar_funcionario
+
+### Lotes
+
+* POST /salvar_lote
+* GET /ver_lote
+* GET /listar_lotes
+* GET /listar_lotes_simples
+* PUT /alterar_lote
+* DELETE /deletar_lote
+
+### Alunos e Presenças
+
+* POST /salvar_aluno_presenca
+* GET /ver_aluno_presenca
+* GET /listar_alunos_presenca
+* PUT /alterar_aluno
+* DELETE /deletar_aluno
+
+### Modalidades
+
+* POST /salvar_modalidade
+* GET /ver_modalidade
+* GET /listar_modalidades
+* PUT /alterar_modalidade
+* DELETE /deletar_modalidade
+
+### Alunos e Turmas
+
+* POST /salvar_aluno_turma
+* GET /ver_aluno_turma
+* PUT /alterar_aluno_turma
+* DELETE /deletar_aluno_turma
+
+### Presenças
+
+* POST /salvar_presenca
+* GET /ver_presenca
+* GET /listar_presencas
+* PUT /alterar_presenca
+* DELETE /deletar_presenca
+
+### Autenticação
+
 * POST /login
-* POST /register
-* GET /user
+* POST /login_funcionario
+* DELETE /logout
+* DELETE /logout_funcionario
 
 Documentação completa da API:
 https://documenter.getpostman.com/view/58957581/2sBYHSygCh
 
 ## Estrutura do projeto
 
-src/
- ├── components/
- ├── screens/
- ├── services/
- ├── routes/
+## 📂 Estrutura do projeto
+
+cozinha-digital/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── AlunoController.php
+│   │   │   ├── AlimentoController.php
+│   │   │   ├── AlunoPresencaController.php
+│   │   │   ├── AlunoTurmaController.php
+│   │   │   ├── CardapioController.php
+│   │   │   ├── DicasController.php
+│   │   │   ├── FuncionarioController.php
+│   │   │   ├── LoteController.php
+│   │   │   ├── ModalidadeController.php
+│   │   │   └── PresencaController.php
+│   │   └── Middleware/
+│   └── Models/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   └── views/
+│       ├── layout/
+│       ├── aluno/
+│       ├── alimento/
+│       ├── cardapio/
+│       ├── dicas/
+│       ├── funcionario/
+│       ├── lote/
+│       ├── modalidade/
+│       ├── presenca/
+│       └── turma/
+├── routes/
+│   ├── web.php
+│   └── api.php
+├── public/
+├── storage/
+├── tests/
+├── .env.example
+├── composer.json
+├── package.json
+└── README.md
 
 ## Documentação completa
 
