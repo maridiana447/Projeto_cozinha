@@ -191,10 +191,8 @@ cozinha-digital/
 
 * Documentação: https://docs.google.com/document/d/15viKE7ElztJZ0fH0XBPJ95_KxtLnE1_TKhnh_YEuOHI/edit?usp=sharing
 * API (Postman): https://documenter.getpostman.com/view/58957581/2sBYHSygCh
-* Protótipo (Figma): https://www.figma.com/design/tw4i4dyXov475zIhBaqVz7/Projeto_cozinha?node-
-id=0-1&t=mGdYrpeK7yAZ3tEO-1
-* Trello: https://trello.com/invite/b/6ab10f699c348fd0813cb53c/ATTI0a014ad2cfa6ef87d6e2af
-2322a84e2fD08131F4/cozinha
+* Protótipo (Figma): https://www.figma.com/design/tw4i4dyXov475zIhBaqVz7/Projeto_cozinha?node-id=0-1&t=mGdYrpeK7yAZ3tEO-1
+* Trello: https://trello.com/invite/b/6ab10f699c348fd0813cb53c/ATTI0a014ad2cfa6ef87d6e2af2322a84e2fD08131F4/cozinha
 
 ## Autor
 
