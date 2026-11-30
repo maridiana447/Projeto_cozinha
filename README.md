@@ -5,7 +5,7 @@ Sistema desenvolvido com o objetivo de automatizar e facilitar atividades do ref
 ## MVP
 * Cadastrar cardápio
 * Atualizar estoque
-*Cadastrar alimentos
+* Cadastrar alimentos
 * Registrar presença
 
 ## Tecnologias utilizadas
@@ -31,7 +31,7 @@ Sistema desenvolvido com o objetivo de automatizar e facilitar atividades do ref
 ## Como executar o projeto
 
 * Clonar repositório:
-git clone https://github.com/seu-usuario/app-mobile
+git clone https://github.com/maridiana447/Projeto_cozinha.git
 
 * Acessar pasta:
 cd projeto_cozinha
@@ -143,6 +143,7 @@ https://documenter.getpostman.com/view/58957581/2sBYHSygCh
 
 ## 📂 Estrutura do projeto
 
+``` text
 cozinha-digital/
 ├── app/
 │   ├── Http/
@@ -184,6 +185,7 @@ cozinha-digital/
 ├── composer.json
 ├── package.json
 └── README.md
+```
 
 ## Documentação completa
 
