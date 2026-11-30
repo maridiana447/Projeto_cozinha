@@ -26,7 +26,7 @@ class LogadoWebMiddleware
 
             $funcionario_id = Cookie::get('funcionario_id');
             $token = Cookie::get('token');
-            $request->aluno = 'N';
+            $request->sou_aluno = 'N';
             $token_funcionario = FuncionarioToken::where('funcionario_id', $funcionario_id)
                 ->where('token', $token)
                 ->where('valido_ate', '>', Carbon::now())
@@ -80,7 +80,7 @@ class LogadoWebMiddleware
             if (Cookie::has('aluno_id') && Cookie::has('token')) {
                 
                 $aluno_id = Cookie::get('aluno_id');
-                $request->aluno = 'S';
+                $request->sou_aluno = 'S';
                 $token = Cookie::get('token');
                 $token_aluno = AlunoToken::where('aluno_id', $aluno_id)
                     ->where('token', $token)

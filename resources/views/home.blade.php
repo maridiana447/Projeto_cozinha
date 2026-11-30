@@ -18,7 +18,7 @@
 </head>
 <body>
     <div class="container mt-5">
-        @if($aluno=='N')
+        @if($sou_aluno=='N')
         <h3 class="text-center">Bem-vindo, {{ $funcionario->nome }} !</h3>
         <a href="{{ route('painel_funcionario') }}" class="btn btn-danger">Acessar Painel de Administração</a>
         @else

@@ -35,6 +35,7 @@ Route::delete('/deletar_alimento', [AlimentoController::class, 'deletar_alimento
 Route::get('/ver_cardapio', [CardapioController::class, 'ver_cardapio']);
 Route::post('/salvar_cardapio', [CardapioController::class, 'salvar_cardapio'])->middleware(FuncionarioApiMiddleware::class);
 Route::delete('/deletar_cardapio', [CardapioController::class, 'deletar_cardapio'])->middleware(FuncionarioApiMiddleware::class);
+Route::put('/editar_cardapio', [CardapioController::class, 'alterar_cardapio'])->middleware(FuncionarioApiMiddleware::class);
 
 route::post('/salvar_dica', [DicasController::class, 'salvar_dica'])->middleware(FuncionarioApiMiddleware::class);
 route::get('/ver_dica', [DicasController::class, 'ver_dica']);

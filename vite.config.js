@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/login.js','resources/js/login_aluno.js', 'resources/js/cadastro_funcionario_aula.js', 'resources/js/cadastro_funcionario.js', 'resources/js/cadastro_cardapio.js'],
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/login.js','resources/js/login_aluno.js', 'resources/js/cadastro_funcionario_aula.js', 'resources/js/cadastro_funcionario.js', 'resources/js/cadastro_cardapio.js', 'resources/js/tabela.js', 'resources/js/editar_cardapio.js'],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {

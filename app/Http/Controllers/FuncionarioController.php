@@ -16,6 +16,7 @@ class FuncionarioController extends Controller
     public function funcionarios(request $request){
         return view('funcionarios');
     }
+
     public function salvar_funcionario(Request $request){
         $request->validate([
             'nome' => 'required|string|max:255',

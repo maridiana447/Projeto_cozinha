@@ -10,6 +10,7 @@ class HomeController extends Controller
     {
         $funcionario = $request->funcionario;
         $aluno = $request->aluno;
-        return view('home')->with('funcionario', $funcionario)->with('aluno', $aluno);
+        $sou_aluno = $request->sou_aluno;
+        return view('home')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno);
     }
 }
