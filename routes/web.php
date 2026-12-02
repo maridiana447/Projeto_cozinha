@@ -45,3 +45,4 @@ route::get('/painel_funcionario',[FuncionarioController::class, 'mostrarAdmin'])
 route::get('/cadastro_funcionario_aula',[FuncionarioController::class, 'cadastro_funcionario_html'])->name('cadastro_funcionario_aula');
 route::get('/tabela',[CardapioController::class, 'tabela_html'])->name('tabela')->middleware(LogadoWebMiddleware::class);
 Route::get('/editar_cardapio/{id}', [CardapioController::class, 'editar_cardapio'])->name('editar_cardapio')->middleware(LogadoWebMiddleware::class);
+Route::get('/editar_dicas/{id}', [DicasController::class, 'editar_dicas_html'])->name('editar_dicas')->middleware(LogadoWebMiddleware::class);

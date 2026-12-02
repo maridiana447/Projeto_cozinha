@@ -5,6 +5,7 @@
 @section('title', 'Cadastro de dicas')
 
 @section('content')
+    @vite('resources/js/cadastro_dicas.js')
 
     <div class="container d-flex justify-content-center py-4">
 
@@ -15,7 +16,7 @@
             </h1>
             <div class="col-lg-12 col-md-12 col-sm-12 mt-3 mb-3">
                 <label class="form-label">Título</label>
-                <input type="text" class="form-control form-control-sm" id="text" name="text" placeholder="">
+                <input type="text" class="form-control form-control-sm" id="titulo" name="titulo" placeholder="">
             </div>
 
             <div class="col-lg-12 col-md-12 col-sm-12 mt-3 mb-3">
@@ -23,13 +24,12 @@
                     Carregue o arquivo do cardápio:
                 </label>
 
-                <input type="file" name="imagem" id="imagem" class="form-control border"
-                    accept="image/jpeg,image/png,image/webp" required>
+                <input type="file" name="imagem" id="imagem" class="form-control border">
             </div>
 
             <div class="col-lg-12 col-md-12 col-sm-12 mt-3 mb-3">
                 <label class="form-label">Descrição</label>
-                <input type="text" class="form-control form-control-sm" id="text" name="text" placeholder="">
+                <input type="text" class="form-control form-control-sm" id="descricao" name="descricao" placeholder="">
             </div>
             <div class="col-lg-12  col-md-12 col-sm-12 mt-3 mb-3">
                 <label for="categoria" class="form-label text-start">Categoria:</label>
@@ -44,7 +44,7 @@
             </div>
 
             <div class="text-center mt-5">
-                <button type="submit" class="btn btn-danger rounded-4 fs-3 px-4">
+                <button type="submit" class="btn btn-danger rounded-4 fs-3 px-4" id="salvar">
                     Salvar
                 </button>
             </div>

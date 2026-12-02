@@ -2,6 +2,7 @@
 @section('fundo', '#fcf7f7')
 
 @section('content')
+    @vite('resources/js/cadastro_dicas.js')
     <div class="container-fluid px-4 py-3">
         <div class="row align-items-center g-3 mb-3">
             <div class="col-12 col-md-4">
@@ -19,57 +20,29 @@
             </div>
 
             <div class="col-12 col-md-4 text-md-end">
-                <a href="#"
+                <a href="{{ url('/cadastro_dicas') }}"
                     class="link-danger fw-medium link-underline-opacity-0 link-underline-opacity-100-hover">Adicionar
                     nova dica</a>
             </div>
         </div>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-
-            <div class="col">
-                <div class="card h-100 text-white border-0 rounded-5" style="background-color: #bd2323">
-                    <div class="card-body p-4 py-5">
-                        <h2 class="h5 card-title text-center mb-4">Título</h2>
-                        <p class="card-text fs-5">Descrição contendo a dica</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card h-100 text-white border-0 rounded-5"style="background-color: #bd2323">
-                    <div class="card-body p-4 py-5">
-                        <h2 class="h5 card-title text-center mb-4">Título</h2>
-                        <div class="ratio ratio-16x9 bg-secondary-subtle">
-                            <img src="" alt="Imagem carregada" class="object-fit-cover">
+            @foreach ($dados as $d)
+                <div class="col">
+                    <div class="card h-100 text-white border-0 rounded-5" style="background-color: #bd2323">
+                        @if ($d->imagem)
+                            <img src="{{ Storage::url($d->imagem) }}" class="card-img-top">
+                        @endif
+                        <div class="card-body p-4 py-5">
+                            <h2 class="h5 card-title text-center mb-4">{{ $d->titulo}}</h2>
+                            <p class="card-text fs-5">{{ $d->descricao}}</p>
+                            <a href="{{ url('/editar_dicas', $d->id) }}" class="btn btn-primary">Editar</a>
+                            <button onclick="deletar_dica({{ $d['id'] }})" class="btn btn-danger">Excluir</button>
                         </div>
                     </div>
                 </div>
-            </div>
+            @endforeach
 
-            <div class="col">
-                <div class="card h-100 text-white border-0 rounded-5" style="background-color: #bd2323">
-                    <div class="card-body p-4 py-5"></div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card h-100 text-white border-0 rounded-5" style="background-color: #bd2323">
-                    <div class="card-body p-4 py-5"></div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card h-100 text-white border-0 rounded-5" style="background-color: #bd2323">
-                    <div class="card-body p-4 py-5"></div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card h-100 text-white border-0 rounded-5" style="background-color: #bd2323">
-                    <div class="card-body p-4 py-5"></div>
-                </div>
-            </div>
 
         </div>
     </div>
