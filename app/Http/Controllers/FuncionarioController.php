@@ -11,7 +11,10 @@ use Illuminate\Support\Facades\Hash;
 class FuncionarioController extends Controller
 {
     public function cadastro_funcionario(request $request){
-        return view('cadastro_funcionario');
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        return view('cadastro_funcionario')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno);
     }
     public function funcionarios(request $request){
         return view('funcionarios');

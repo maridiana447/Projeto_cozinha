@@ -35,7 +35,7 @@ $(document).ready(function() {
                     $.cookie('token', response.token, { expires: 7});
                     $.cookie('aluno_id', response.aluno_id, { expires: 7});
                     setTimeout(function() {
-                       window.location.href = "../home";
+                       window.location.href = "../inicio";
                     }, 3000);
                 } else {
                     Swal.fire({

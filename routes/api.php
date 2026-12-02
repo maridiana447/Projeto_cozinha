@@ -52,7 +52,7 @@ route::delete('/deletar_funcionario', [FuncionarioController::class, 'deletar_fu
 
 route::post('/salvar_lote', [LoteController::class, 'salvar_lote'])->middleware(FuncionarioApiMiddleware::class);
 route::get('/ver_lote', [LoteController::class, 'ver_lote'])->middleware(FuncionarioApiMiddleware::class);
-route::get('/listar_lotes', [LoteController::class, 'listar_lotes'])->middleware(FuncionarioApiMiddleware::class);
+route::get('/listar_lotes/{id}', [LoteController::class, 'listar_lotes'])->middleware(FuncionarioApiMiddleware::class);
 route::get('/listar_lotes_simples', [LoteController::class, 'listar_lotes_simples'])->middleware(FuncionarioApiMiddleware::class);
 route::put('/alterar_lote', [LoteController::class, 'alterar_lote'])->middleware(FuncionarioApiMiddleware::class);
 route::delete('/deletar_lote', [LoteController::class, 'deletar_lote'])->middleware(FuncionarioApiMiddleware::class);

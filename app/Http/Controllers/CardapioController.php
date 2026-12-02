@@ -9,7 +9,10 @@ class CardapioController extends Controller
 {
     public function cardapio_html(Request $request)
     {
-        return view('cadastro_cardapio');
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        return view('cadastro_cardapio')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno);
     }
 
     public function tabela_html(Request $request)
@@ -32,10 +35,13 @@ class CardapioController extends Controller
         ->join('funcionarios', 'usuarios.id', '=', 'funcionarios.usuario_id')
         ->get();
         */
+        
+        $funcionario = $request->funcionario;
+        $sou_aluno = $request->sou_aluno;
         $aluno = $request->aluno;
         $dados = Cardapio::select('cardapios.imagem')->get();
 
-        return view('cardapio')->with('dados', $dados)->with('aluno', $aluno);
+        return view('cardapio')->with('dados', $dados)->with('aluno', $aluno)->with('funcionario', $funcionario)->with('sou_aluno', $sou_aluno);
     }
 
     public function salvar_cardapio(Request $request)

@@ -26,14 +26,22 @@
             <div class="collapse navbar-collapse" id="navbarText">
                 <ul class="navbar-nav position-absolute start-50 translate-middle-x">
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold {{ request()->routeIs('inicio') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="#">Home</a>
+                        <a class="nav-link fw-semibold {{ request()->routeIs('inicio') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="{{url('/inicio')}}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold {{ request()->routeIs('cardapio') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="#">Cardápio</a>
+                        <a class="nav-link fw-semibold {{ request()->routeIs('cardapio') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="{{url('/cardapio')}}">Cardápio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold {{ request()->routeIs('dicas') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="#">Dicas</a>
+                        <a class="nav-link fw-semibold {{ request()->routeIs('dicas') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="{{url('/dicas')}}">Dicas</a>
                     </li>
+                    @if($sou_aluno=='N')
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold {{ request()->routeIs('alimento') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="{{url('/alimento')}}">Estoque</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold {{ request()->routeIs('presenca') ? 'text-danger text-decoration-underline' : 'text-dark' }}" href="{{url('/presenca')}}">Presença</a>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>

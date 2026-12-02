@@ -8,12 +8,19 @@ use App\Models\Alimento;
 
 class LoteController extends Controller
 {
-    public function lote_html(request $request){
-        return view('lote');
+    public function lote_html(request $request, $id){
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        $lote = Estoque::select('estoque.numero_lote', 'estoque.quantidade', 'estoque.data_validade')->where('id_alimento', $id)->get();
+        return view('lote')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno)->with('lote', $lote)->with('id_alimento', $id);
     }
 
-    public function cadastro_lote(Request $request){
-        return view('cadastro_lote');
+    public function cadastro_lote(Request $request, $id){
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        return view('cadastro_lote')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno)->with('id_alimento', $id);
     }
     public function salvar_lote(Request $request){
         $request->validate([
@@ -52,7 +59,7 @@ class LoteController extends Controller
     }
 
     public function listar_lotes(){
-        $lote = Estoque::all();
+        $lote = Estoque::where('alimento_id', $id)->get();
         return response()->json(['lote' => $lote, 'erro' => 'n'], 200);
     }
 

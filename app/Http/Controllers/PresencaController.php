@@ -8,7 +8,10 @@ use App\Models\Presenca;
 class PresencaController extends Controller
 {
     public function presenca_html(request $request){
-        return view('presenca');
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        return view('presenca')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno);
     }
     public function marcar_presenca(request $request){
         return view('marcar_presenca');

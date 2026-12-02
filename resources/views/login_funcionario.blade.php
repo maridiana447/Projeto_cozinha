@@ -17,6 +17,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"
         integrity="sha512-3j3VU6WC5rPQB4Ld1jnLV7Kd5xr+cq9avvhwqzbH/taCRNURoeEpoPBK9pDyeukwSxwRPJ8fDgvYXd6SkaZ2TA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @vite('resources/js/login.js')
 
@@ -28,7 +29,6 @@
 
         <div class="row min-vh-100 g-0">
 
-            <!-- LADO ESQUERDO -->
             <div class="col-lg-5 col-md-5 d-flex flex-column align-items-center justify-content-center position-relative"
                 style="background-color: #BD2323">
 
@@ -44,36 +44,27 @@
                     </h1>
                 </div>
 
-                <img src="{{ asset('seta2.png') }}" alt="Logo"
-                    class="position-absolute top-50 end-0 translate-middle-y"
-                    style="width: 100px; height: auto;">
+                <img src="{{ asset('seta2.png') }}" alt="Logo"class="position-absolute top-50 end-0 translate-middle-y"style="width: 100px; height: auto;">
 
-                <button type="button"
-                    class="btn btn-outline-light btn-lg rounded-5 mt-5 text-white fw-bold">
+                <a href="{{ url('/login_aluno') }}" class="btn btn-outline-light btn-lg rounded-5 mt-5 text-white fw-bold">
                     Entrar
-                </button>
+                </a>
 
-                <button type="button"
-                    class="btn btn-outline-light btn-lg rounded-5 mt-3 text-white fw-bold">
+                <a href="{{ url('/cadastro_aluno') }}" class="btn btn-outline-light btn-lg rounded-5 mt-3 text-white fw-bold">
                     Cadastrar
-                </button>
+                </a>
 
-                <button type="button"
-                    class="btn btn-light btn-lg rounded-5 mt-3 text-danger fw-bold">
+                <button type="button"class="btn btn-light btn-lg rounded-5 mt-3 text-danger fw-bold">
                     Entrar como funcionário
                 </button>
 
             </div>
 
-            <!-- LADO DIREITO -->
-            <div class="col-lg-7 col-md-7 d-flex align-items-center justify-content-center"
-                style="background-color: #BD2323">
+            <div class="col-lg-7 col-md-7 d-flex align-items-center justify-content-center"style="background-color: #BD2323">
 
-                <div class="rounded-start-5 p-5 min-vh-100 w-100 d-flex align-items-center justify-content-center"
-                    style="background-color: white">
+                <div class="rounded-start-5 p-5 min-vh-100 w-100 d-flex align-items-center justify-content-center"style="background-color: white">
 
-                    <div class="bg rounded-4 p-5 w-75"
-                        style="background-color: #EBAEAE">
+                    <div class="bg rounded-4 p-5 w-75"style="background-color: #EBAEAE">
 
                         <h1 class="text-center fw-bold text-white">
                             Entre
@@ -89,38 +80,20 @@
                                 Email
                             </label>
 
-                            <input type="email"
-                                class="form-control form-control-sm"
-                                id="email"
-                                name="email"
-                                placeholder="Digite seu email">
+                            <input type="email"class="form-control form-control-sm"id="email"name="email"placeholder="Digite seu email">
 
                         </div>
 
                         <div class="col-lg-12 col-md-12 col-sm-12 mt-3 mb-5">
 
-                            <label for="senha" class="form-label">
-                                Senha
-                            </label>
-
-                            <input type="password"
-                                class="form-control form-control-sm"
-                                id="senha"
-                                name="senha"
-                                placeholder="Digite sua senha">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password"class="form-control form-control-sm"id="senha"name="senha"placeholder="Digite sua senha">
 
                         </div>
 
                         <div class="d-grid">
 
-                            <button type="button"
-                                class="btn btn-lg text-white"
-                                style="background-color: #BD2323"
-                                id="entrar">
-
-                                Entrar
-
-                            </button>
+                            <button type="button"class="btn btn-lg text-white"style="background-color: #BD2323"id="entrar">Entrar</button>
 
                         </div>
 

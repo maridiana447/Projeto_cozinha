@@ -1,6 +1,6 @@
 @extends('layout.principal')
 
-@section('title', 'Cadastro de aluno')
+@section('title', 'inicio')
 
 @section('content')
 

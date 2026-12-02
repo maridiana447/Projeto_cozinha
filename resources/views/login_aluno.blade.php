@@ -42,12 +42,12 @@
                 <button type="button" class="btn btn-light btn-lg rounded-5 mt-5 text-danger fw-bold">
                     Entrar
                 </button>
-                <button type="button" class="btn btn-outline-light btn-lg rounded-5 mt-3 text-white fw-bold">
+                <a href="{{ url('/cadastro_aluno') }}" class="btn btn-outline-light btn-lg rounded-5 mt-3 text-white fw-bold">
                     Cadastrar
-                </button>
-                <button type="button" class="btn btn-outline-light btn-lg rounded-5 mt-3 text-white fw-bold">
-                    Entrar como funcionario
-                </button>
+                </a>
+                <a href="{{ url('/login_funcionario') }}" class="btn btn-outline-light btn-lg rounded-5 mt-3 text-white fw-bold">
+                    Entrar como funcionário
+                </a>
 
             </div>
 

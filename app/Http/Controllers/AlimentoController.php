@@ -5,15 +5,23 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Alimento;
 use Illuminate\Support\Facades\DB;
+use App\Models\Estoque;
 
 class AlimentoController extends Controller
 {
     public function alimento_html(request $request){
-        return view('alimento');
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        $dados = Alimento::select('alimento.id', 'alimento.nome', 'alimento.qtd_minima', 'alimento.categoria')->get();
+        return view('alimento')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno)->with('dados', $dados);
     }
 
     public function cadastro_alimento(request $request){
-        return view('cadastro_alimento');
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        return view('cadastro_alimento')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno);
     }
     public function salvar_alimento(Request $request){
         $request->validate([
@@ -22,8 +30,13 @@ class AlimentoController extends Controller
             'categoria' => 'required|string',
             'descricao' => 'nullable|string|max:255',
             'qtd_minima' => 'required|numeric|min:0',
+            'quantidade' => 'required|numeric|gt:0',
+            'data_validade' => 'required|date',
+            'numero_lote' => 'required|string|max:255',
         ]);
         try {
+            DB::transaction(function () use ($request) {
+
             $alimento = new Alimento();
             $alimento->nome = $request->nome;
             $alimento->unidade_medida = $request->unidade_medida;
@@ -31,11 +44,19 @@ class AlimentoController extends Controller
             $alimento->descricao = $request->descricao;
             $alimento->qtd_minima = $request->qtd_minima;
             $alimento->save();
+
+            $estoque = new Estoque();
+            $estoque->id_alimento = $alimento->id;
+            $estoque->numero_lote = $request->numero_lote;
+            $estoque->quantidade = $request->quantidade;
+            $estoque->data_validade = $request->data_validade;
+            $estoque->save();
+            });
     
-            return response()->json(['message' => 'Alimento cadastrado com sucesso!','erro' => 'n'], 200);
+            return response()->json(['message' => 'Alimento e lote cadastrados com sucesso!','erro' => 'n'], 200);
             
         } catch (\Throwable $th) {
-            return response()->json(['message' => 'Erro ao cadastrar alimento', 'erro' => 's', 'msg_erro' => $th->getMessage()], 200);
+            return response()->json(['message' => 'Erro ao cadastrar alimento e lote', 'erro' => 's', 'msg_erro' => $th->getMessage()], 200);
         }
     }
 

@@ -24,76 +24,36 @@
         </div>
 
         <div class="col-md-4 text-end">
-            <a href="#" class="text-danger text-decoration-none">
+            <a href="{{url('/cadastro_alimento')}}" class="text-danger text-decoration-none">
                 Adicionar novo alimento
             </a>
         </div>
 
     </div>
+    @foreach ($dados as $d)
+        <div class="card border-0 rounded-4 p-2 mb-2" style="background-color: #EBAEAE">
 
-    <div class="card border-0 rounded-4 p-2 mb-2" style="background-color: #EBAEAE">
-
-        <div class="row text-center fst-italic">
-            <div class="col-4">Alimento</div>
-            <div class="col-4">Quantidade</div>
-            <div class="col-4">Validade</div>
-        </div>
-
-        <div class="row text-center align-items-center mt-3">
-            <div class="col-4 fs-4 fst-italic">Arroz</div>
-            <div class="col-4 fs-4 fst-italic">50 KG</div>
-
-            <div class="col-4 fst-italic">
-                <div class="fs-4">10/10/2026</div>
-                <button class="btn btn-danger border border-dark mt-2 py-0 fst-italic">
-                    Listar lotes
-                </button>
+            <div class="row text-center fst-italic">
+                <div class="col-4">Alimento</div>
+                <div class="col-4">Quantidade mínima</div>
+                <div class="col-4">Categoria</div>
             </div>
-        </div>
 
-    </div>
+            <div class="row text-center align-items-center mt-3">
+                <div class="col-4 fs-4 fst-italic">{{ $d->nome}}</div>
+                <div class="col-4 fs-4 fst-italic">{{ $d->qtd_minima}}</div>
 
-    <div class="card border-0 rounded-4 p-2 mb-2" style="background-color: #EBAEAE">
-
-        <div class="row text-center fst-italic">
-            <div class="col-4">Alimento</div>
-            <div class="col-4">Quantidade</div>
-            <div class="col-4">Validade</div>
-        </div>
-
-        <div class="row text-center align-items-center mt-3">
-            <div class="col-4 fs-4 fst-italic"></div>
-            <div class="col-4 fs-4 fst-italic"></div>
-
-            <div class="col-4 fst-italic">
-                <button class="btn btn-danger border border-dark mt-2 py-0 fst-italic">
-                    Listar lotes
-                </button>
+                <div class="col-4 fst-italic">
+                    <div class="fs-4">{{ $d->categoria}}</div>
+                    <a href="{{ route('listar_lotes', $d->id) }}" class="btn btn-danger border border-dark mt-2 py-0 fst-italic">
+                        Listar lotes
+                    </a>
+                </div>
             </div>
+
         </div>
-
-    </div>
-
-    <div class="card border-0 rounded-4 p-2 mb-2" style="background-color: #EBAEAE">
-
-        <div class="row text-center fst-italic">
-            <div class="col-4">Alimento</div>
-            <div class="col-4">Quantidade</div>
-            <div class="col-4">Validade</div>
-        </div>
-
-        <div class="row text-center align-items-center mt-3">
-            <div class="col-4 fs-4 fst-italic"></div>
-            <div class="col-4 fs-4 fst-italic"></div>
-
-            <div class="col-4 fst-italic">
-                <button class="btn btn-danger border border-dark mt-2 py-0 fst-italic">
-                    Listar lotes
-                </button>
-            </div>
-        </div>
-
-    </div>
+    @endforeach
+    
 
 </div>
 

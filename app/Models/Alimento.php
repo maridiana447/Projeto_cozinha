@@ -20,4 +20,5 @@ class Alimento extends Model
     {
         return $this->hasMany(Estoque::class, 'id_alimento');
     }
+
 }

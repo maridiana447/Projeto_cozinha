@@ -20,7 +20,6 @@ $(document).ready(function(){
         formData.append("cargo", $("#cargo").val());
         formData.append("funcionario_id", funcionario_id);
         formData.append("token", token);
-        console.log("aqui")
         $.ajax({
             url: "../api/salvar_funcionario",
             type: "POST",

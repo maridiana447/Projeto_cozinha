@@ -8,7 +8,10 @@ use App\Models\Dicas;
 class DicasController extends Controller
 {
     public function dicas_html(request $request){
-        return view('dicas');
+        $funcionario = $request->funcionario;
+        $aluno = $request->aluno;
+        $sou_aluno = $request->sou_aluno;
+        return view('dicas')->with('funcionario', $funcionario)->with('aluno', $aluno)->with('sou_aluno', $sou_aluno);
     }
     public function cadastro_dicas(request $request){
         return view('cadastro_dicas');
